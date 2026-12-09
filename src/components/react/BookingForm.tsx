@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { WHATSAPP_NUMBER_DIGITS } from "../../lib/constants";
+import { WHATSAPP_NUMBER_DIGITS, CONTACT_PHONE } from "../../lib/constants";
 
 const TOUR_TYPES = [
   "Day Trip",
@@ -48,6 +48,7 @@ export default function BookingForm() {
   const [form, setForm] = useState<FormData>(INITIAL_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [waLink, setWaLink] = useState("");
 
   const updateField = <K extends keyof FormData>(key: K, value: FormData[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -117,6 +118,7 @@ export default function BookingForm() {
     if (typeof window !== "undefined") {
       window.open(waUrl, "_blank", "noopener,noreferrer");
     }
+    setWaLink(waUrl);
     setSubmitted(true);
   };
 
@@ -144,11 +146,28 @@ export default function BookingForm() {
           </svg>
         </div>
         <h3 className="mb-2 text-xl font-semibold text-green-800 dark:text-green-300">
-          Inquiry Submitted!
+          One last step: send it on WhatsApp
         </h3>
         <p className="text-green-700 dark:text-green-400">
-          Thank you for your interest. We will get back to you within 24 hours.
+          We opened WhatsApp with your trip details filled in. Please press{" "}
+          <strong>Send</strong> so the message reaches us. We reply within a few hours.
         </p>
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-green-700 px-6 font-semibold text-white hover:bg-green-800"
+          >
+            Open WhatsApp again
+          </a>
+          <a
+            href={`tel:${CONTACT_PHONE.replace(/[^0-9+]/g, "")}`}
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-green-700 px-6 font-semibold text-green-800 hover:bg-green-100 dark:text-green-300 dark:hover:bg-green-900/40"
+          >
+            Call {CONTACT_PHONE}
+          </a>
+        </div>
       </motion.div>
     );
   }
